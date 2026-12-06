@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGATI - Dashboard Irigasi Sawah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <svg width="45" height="45" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 10.5 5 15.5C5 19.09 8.13 22 12 22C15.87 22 19 19.09 19 15.5C19 10.5 12 2 12 2Z" fill="#0E5C63"/></svg>
+      <div>
+        <div class="brand-title">SIGATI</div>
+        <div class="brand-subtitle">Monitoring &amp; Penjadwalan Irigasi Sawah</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#dashboard" class="nav-active" data-view="dashboard">Dashboard</a>
+      <a href="#jadwal" class="nav-muted" data-view="jadwal">Jadwal Giliran</a>
+    </nav>
+  </div>
+
+  <!-- ===== HALAMAN DASHBOARD ===== -->
+  <div class="view" id="view-dashboard">
+
+    <!-- Giliran aktif -->
+    <div class="giliran-aktif">
+      <div>
+        <div class="giliran-label">Giliran Aktif</div>
+        <div class="giliran-title">Petak 2 - Pak Budi</div>
+        <div class="giliran-desc">Dimulai 06:42 - sedang mengisi menuju batas ideal</div>
+      </div>
+      <div class="giliran-info">
+        <div class="giliran-info-item">
+          <div class="giliran-info-label">Estimasi selesai (AI)</div>
+          <div class="giliran-info-value">14 menit lagi</div>
+        </div>
+        <div class="giliran-divider"></div>
+        <div class="giliran-info-item">
+          <div class="giliran-info-label">Pemilik berikutnya</div>
+          <div class="giliran-info-value">Pak Budi (Petak 3)</div>
+        </div>
+        <div class="giliran-dot"></div>
+      </div>
+    </div>
+
+    <!-- Status tiap petak -->
+    <div>
+      <div class="section-head">
+        <div class="section-title">Status Tiap Petak</div>
+        <button type="button" class="btn-primary" id="btn-open-form">+ Tambah Petak Sawah</button>
+      </div>
+      <div id="grid-petak" class="grid-petak"></div>
+    </div>
+
+    <!-- Debit + riwayat -->
+    <div class="bottom-row">
+      <div class="card-saluran">
+        <div class="card-title">Kondisi Saluran Utama</div>
+        <div class="row-line"><span class="muted">Debit air masuk</span><span class="value">4.2 L/menit</span></div>
+        <div class="row-line"><span class="muted">Status pompa</span><span class="value value-green">Menyala</span></div>
+        <div class="row-line"><span class="muted">Siklus berjalan</span><span class="value">Siklus 7 - urutan Budi &rarr; Asep</span></div>
+        <div class="warning-box">Petak 1 sudah ideal, dipantau latar belakang untuk cegah limpasan.</div>
+      </div>
+
+      <div class="card-riwayat">
+        <div class="card-title">Riwayat Giliran Terbaru</div>
+        <table>
+          <tr><th>Petak</th><th>Pemilik</th><th>Mulai</th><th>Selesai</th><th>Durasi</th><th>Air</th><th>Debit rata-rata</th></tr>
+          <tr><td>Petak 4</td><td>Pak Asep</td><td>05:10</td><td>05:52</td><td>42 mnt</td><td>-</td><td>-</td></tr>
+          <tr><td>Petak 3</td><td>Pak Asep</td><td>04:21</td><td>05:10</td><td>49 mnt</td><td>-</td><td>-</td></tr>
+          <tr><td>Petak 2</td><td>Pak Budi</td><td>03:48</td><td>04:21</td><td>33 mnt</td><td>-</td><td>-</td></tr>
+          <tr><td>Petak 1</td><td>Pak Budi</td><td>03:05</td><td>03:48</td><td>43 mnt</td><td>-</td><td>-</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Riwayat debit per petak -->
+    <div class="card-debit">
+      <div class="card-title">Riwayat Debit Air per Petak</div>
+      <div class="tab-debit" id="tab-debit"></div>
+      <div class="debit-ringkas" id="debit-ringkas"></div>
+      <div class="debit-chart" id="debit-chart"></div>
+      <div class="debit-table-wrap"><table id="tabel-debit"></table></div>
+    </div>
+    
+      <!-- Deteksi anomali -->
+    <div class="card-anomali">
+      <div class="card-title">Deteksi Anomali Pengisian</div>
+      <div class="anomali-ringkas" id="anomali-ringkas"></div>
+      <div id="anomali-daftar"></div>
+    </div>
+  </div>
+
+
+
+  <!-- ===== HALAMAN JADWAL GILIRAN ===== -->
+  <div class="view" id="view-jadwal" hidden>
+    <div class="card-jadwal">
+      <div class="card-title">Jadwal Giliran Petani</div>
+      <div id="jadwal-isi"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">SIGATI - Sistem Monitoring Ketinggian Air dan Penjadwalan Giliran Irigasi Sawah Berbasis IoT</div>
+</div>
+
+<!-- Modal tambah / edit petak -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div>
+      <div class="modal-title" id="modal-title">Tambah Petak Sawah</div>
+      <div class="modal-subtitle" id="modal-subtitle">Daftarkan petak baru ke sistem penjadwalan giliran</div>
+    </div>
+    <form id="form-petak" class="form-petak">
+      <div class="field">
+        <label for="nama-pemilik">Nama pemilik</label>
+        <input id="nama-pemilik" type="text" placeholder="Contoh: Pak Budi" required>
+      </div>
+      <div class="field">
+        <label for="petak-ke">Petak ke-</label>
+        <input id="petak-ke" type="number" min="1" placeholder="Contoh: 5" required>
+      </div>
+      <div class="field">
+        <label for="ukuran-sawah">Ukuran sawah (m&sup2;)</label>
+        <input id="ukuran-sawah" type="number" min="0" placeholder="Contoh: 480" required>
+      </div>
+      <div class="field">
+        <label for="kebutuhan-air">Kebutuhan air (liter)</label>
+        <input id="kebutuhan-air" type="number" min="0" placeholder="Dihitung dari luas &amp; debit, atau isi manual">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="btn-cancel">Batal</button>
+        <button type="submit" class="btn-primary">Simpan Petak</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

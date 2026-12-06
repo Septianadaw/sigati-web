@@ -1,0 +1,177 @@
+:root{
+  --teal:#23581a; --teal-dark:#1f4e17; --teal-bg:#E8F2E3;
+  --amber:#D98E3A; --amber-bg:#FBEBD6; --amber-text:#AD6B1E;
+  --green:#4C8C5B; --green-bg:#E4F1E6; --green-text:#2F7A43;
+  --red:#C0433B; --red-bg:#F6E6E2; --red-text:#B5452F;
+  --bg:#F6F3EC; --card:#fff; --border:#E2DDCF; --ink:#1F2A24; --muted:#6E7A70;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--teal);text-decoration:none}
+a:hover{color:var(--teal-dark)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;font-size:13px}
+th{color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}
+td{border-bottom:1px solid #EDE9DC}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn-primary{background:var(--teal);color:#F6F3EC;border:none;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-ghost:hover{background:#F1EEE3}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:600;color:#3E4A41}
+.field input{font:inherit;font-size:14px;padding:10px 12px;border:1px solid #D9D4C4;border-radius:9px;background:#FCFBF7;color:var(--ink)}
+.field input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.card-petak{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.modal-overlay{position:fixed;inset:0;background:rgba(20,24,21,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+.modal-overlay.open{display:flex}
+
+/* Layout tambahan (sebelumnya inline style di HTML) */
+.wrapper{max-width:1280px;margin:0 auto;padding:28px 32px 64px;display:flex;flex-direction:column;gap:28px}
+
+.header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:2px}
+.brand-title{font-size:30px;font-weight:700;color:var(--teal)}
+.brand-subtitle{font-size:12px;font-weight:700;color:var(--muted);margin-top:-2px}
+.brand svg{margin-right:2px;position:relative;top:3px}
+.nav{display:flex;gap:24px;font-size:14px;font-weight:600}
+.nav-active{color:var(--teal)}
+.nav-muted{color:var(--muted)}
+
+.giliran-aktif{background:var(--teal);border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;color:#F6F3EC}
+.giliran-label{font-size:12px;letter-spacing:.5px;text-transform:uppercase;opacity:.75}
+.giliran-title{font-size:24px;font-weight:700;margin-top:4px}
+.giliran-desc{font-size:13px;opacity:.85;margin-top:4px}
+.giliran-info{display:flex;gap:28px;align-items:center}
+.giliran-info-item{text-align:center}
+.giliran-info-label{font-size:11px;opacity:.75}
+.giliran-info-value{font-size:20px;font-weight:700}
+.giliran-divider{width:1px;height:36px;background:rgba(246,243,236,.25)}
+.giliran-dot{width:18px;height:18px;border-radius:999px;background:var(--amber);box-shadow:0 0 0 5px rgba(217,142,58,.25)}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.section-title{font-size:15px;font-weight:700}
+.grid-petak{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+
+.bottom-row{display:flex;flex-wrap:wrap;gap:16px}
+.card-saluran{flex:1 1 280px;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--teal);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:4px}
+.card-title{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.row-line{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:10px 0;border-bottom:1px solid #EDE9DC}
+.row-line .muted{color:var(--muted);font-weight:500}
+.row-line:last-of-type{border-bottom:none}
+.value{font-weight:700;font-size:16px;color:var(--ink)}
+.value-green{color:var(--green-text)}
+.warning-box{margin-top:10px;background:var(--amber-bg);border-radius:10px;padding:14px;font-size:14px;line-height:1.5;color:#8A5414;font-weight:500}
+
+.card-riwayat{flex:2 1 420px;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--teal);border-radius:14px;padding:22px}
+.card-riwayat .card-title{margin-bottom:12px}
+.card-riwayat th{font-size:14px;padding:12px}
+.card-riwayat td{font-size:15px;padding:12px}
+
+.footer-note{font-size:11px;color:#8A9086;text-align:center;padding-top:8px}
+
+.modal-box{background:#FCFBF7;border-radius:16px;padding:26px 28px;width:420px;max-width:100%;display:flex;flex-direction:column;gap:16px}
+.modal-title{font-size:17px;font-weight:700}
+.modal-subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+.form-petak{display:flex;flex-direction:column;gap:16px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+
+/* Tombol Edit / Hapus di kartu petak */
+.card-aksi{display:flex;gap:8px;margin-top:2px}
+.btn-mini{font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer}
+.btn-mini:hover{background:#F1EEE3}
+.btn-mini-danger{color:var(--red-text);border-color:#E7C3BC}
+.btn-mini-danger:hover{background:var(--red-bg)}
+
+/* Kartu riwayat debit */
+.card-debit{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--teal);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.card-debit .card-title{margin-bottom:0}
+.tab-debit{display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer}
+.tab-btn:hover{background:#F1EEE3}
+.tab-btn.aktif{background:var(--teal);color:#F6F3EC;border-color:var(--teal)}
+.debit-ringkas{display:flex;flex-wrap:wrap;gap:12px}
+.ringkas-item{background:var(--teal-bg);border-radius:10px;padding:10px 16px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+.ringkas-item b{font-size:18px;color:var(--teal)}
+.debit-chart{display:flex;align-items:flex-end;gap:10px;min-height:130px;overflow-x:auto;padding:4px 0}
+.bar-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:56px}
+.bar{width:26px;background:var(--teal);border-radius:6px 6px 0 0}
+.bar-val{font-size:11px;font-weight:700;color:var(--ink)}
+.bar-lbl{font-size:10px;color:var(--muted);white-space:nowrap}
+.debit-table-wrap{overflow-x:auto}
+.kosong{font-size:13px;color:var(--muted)}
+
+/* Menu: halaman yang sedang dibuka diberi tombol berwarna */
+.nav{gap:8px}
+.nav a{padding:8px 16px;border-radius:999px;transition:background .15s}
+.nav a.nav-active{background:var(--teal);color:#F6F3EC}
+.nav a.nav-active:hover{color:#F6F3EC}
+.nav a.nav-muted:hover{background:#EDE9DC;color:var(--ink)}
+
+/* Pembungkus halaman (Dashboard / Jadwal Giliran) */
+.view{display:flex;flex-direction:column;gap:28px}
+.view[hidden]{display:none}
+
+/* Halaman jadwal giliran */
+.card-jadwal{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--teal);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.card-jadwal .card-title{margin-bottom:0}
+#jadwal-isi{display:flex;flex-direction:column;gap:16px}
+.jadwal-catatan{font-size:13px;color:var(--muted);line-height:1.5}
+.jadwal-sekarang{background:var(--teal-bg);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.jadwal-sekarang-judul{font-size:13px;font-weight:700;color:var(--teal)}
+.jadwal-urutan{display:flex;flex-wrap:wrap;gap:12px}
+.giliran-chip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.chip-no{width:28px;height:28px;border-radius:999px;background:var(--teal);color:#F6F3EC;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.giliran-chip b{display:block;font-size:14px}
+.giliran-chip span{display:block;font-size:12px;color:var(--muted)}
+.jadwal-tabel-wrap{overflow-x:auto}
+.jadwal-tabel td b{display:block}
+.jadwal-tabel td small{display:block;font-size:12px;color:var(--muted)}
+.jadwal-tabel tr.minggu-ini td{background:var(--teal-bg)}
+
+/* Latar belakang foto sawah, dibuat transparan */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("G3.jpeg") center/cover no-repeat;
+  opacity:0.50;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.anomali-banner{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;margin-bottom:14px}
+.anomali-banner.ada{background:#fef2f2;border:1px solid #fecaca}
+.anomali-banner.aman{background:#f0fdf4;border:1px solid #bbf7d0}
+.banner-angka{min-width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.anomali-banner.ada .banner-angka{background:#dc2626;box-shadow:0 0 0 6px rgba(220,38,38,.15)}
+.anomali-banner.aman .banner-angka{background:#16a34a}
+.banner-judul{font-size:17px;font-weight:800}
+.anomali-banner.ada .banner-judul{color:#991b1b}
+.anomali-banner.aman .banner-judul{color:#166534}
+.banner-sub{font-size:13px;color:#4b5563;margin-top:2px}
+
+.anomali-item{border:1px solid var(--border);border-left:6px solid #d97706;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.anomali-item.jenis-air{border-left-color:#dc2626;background:#fffafa}
+.anomali-item.jenis-durasi{border-left-color:#ea580c;background:#fffaf5}
+.anomali-item.jenis-debit{border-left-color:#ca8a04;background:#fffdf3}
+.anomali-atas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.anomali-judul{font-weight:700;font-size:15px}
+.anomali-waktu{font-size:12px;color:#6b7280}
+.anomali-badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.badge-jenis{font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px}
+.badge-air{background:#fee2e2;color:#991b1b}
+.badge-durasi{background:#ffedd5;color:#9a3412}
+.badge-debit{background:#fef9c3;color:#854d0e}
+.anomali-isi{font-size:13px;line-height:1.55;color:#374151}
+.anomali-toggle{width:100%;padding:10px;border:1px dashed #d97706;background:#fffbeb;color:#92400e;font-weight:700;font-size:14px;border-radius:10px;cursor:pointer}
+.anomali-toggle:hover{background:#fef3c7}
+
+/* kartu putih pembungkus */
+.card-anomali{background:var(--card,#fff);border:1px solid var(--border);border-top:4px solid #d97706;border-radius:14px;padding:22px;margin-top:20px}
+
+/* daftar anomali: kolom berdampingan, menyesuaikan lebar layar */
+#anomali-daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:stretch}
+#anomali-daftar .anomali-item{margin-bottom:0;height:100%;box-sizing:border-box}
+#anomali-daftar .anomali-toggle,
+#anomali-daftar .kosong{grid-column:1 / -1}
