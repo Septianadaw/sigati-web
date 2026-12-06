@@ -1,12 +1,12 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**",
-      "*.md",
-      "*.ino"
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "*.md", "*.ino"],
+    "headers": [
+      {
+        "source": "**/*.@(webp|jpg|jpeg|png)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      }
     ]
   }
 }
