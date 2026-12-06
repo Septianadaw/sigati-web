@@ -104,6 +104,7 @@ window.addEventListener("hashchange", tampilkanHalaman);
 // ------------------------------------------------------------
 // Ambil seluruh data dari Firebase, lalu render semua bagian
 // ------------------------------------------------------------
+let tandaTerakhir = "";
 const INTERVAL_RIWAYAT_MS = 30000;   // riwayat cukup diambil tiap 30 detik
 let riwayatObjCache = null;
 let riwayatSudahAda = false;
@@ -124,6 +125,10 @@ async function loadDashboard() {
       riwayatTerakhirAmbil = Date.now();
     }
 
+    // lewati render bila data sama; menit ikut dihitung agar "x menit lalu" tetap segar
+    const tanda = JSON.stringify([petakObj, saluran, aktif, riwayatObjCache]) + "|" + Math.floor(Date.now() / 60000);
+    if (tanda === tandaTerakhir) return;
+    tandaTerakhir = tanda;
     petakListGlobal = toPetakList(petakObj);
     riwayatGlobal = toRiwayatList(riwayatObjCache);
     dataTermuat = true;
@@ -136,6 +141,7 @@ async function loadDashboard() {
     renderAnomali();
     if (location.hash === "#jadwal") renderJadwal();
   } catch (err) {
+     tandaTerakhir = "";   // paksa render ulang setelah galat
     console.error(err);
     const grid = document.getElementById("grid-petak");
     grid.innerHTML = `<div style="color:var(--red-text);font-size:13px">Gagal memuat data dari Firebase. Cek DB_URL di script.js, koneksi internet, dan Console (F12).</div>`;
