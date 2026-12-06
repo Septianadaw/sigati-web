@@ -104,17 +104,28 @@ window.addEventListener("hashchange", tampilkanHalaman);
 // ------------------------------------------------------------
 // Ambil seluruh data dari Firebase, lalu render semua bagian
 // ------------------------------------------------------------
+const INTERVAL_RIWAYAT_MS = 30000;   // riwayat cukup diambil tiap 30 detik
+let riwayatObjCache = null;
+let riwayatSudahAda = false;
+let riwayatTerakhirAmbil = 0;
+
 async function loadDashboard() {
+  if (document.hidden) return;   // jeda saat tab tidak aktif
   try {
-    const [petakObj, saluran, aktif, riwayatObj] = await Promise.all([
+    const [petakObj, saluran, aktif] = await Promise.all([
       ambilJson("/sigati/petak.json"),
       ambilJson("/sigati/saluran.json"),
       ambilJson("/sigati/giliran_aktif.json"),
-      ambilJson("/sigati/riwayat.json?orderBy=" + encodeURIComponent('"$key"') + "&limitToLast=" + JUMLAH_RIWAYAT_AMBIL),
     ]);
 
+    if (!riwayatSudahAda || Date.now() - riwayatTerakhirAmbil >= INTERVAL_RIWAYAT_MS) {
+      riwayatObjCache = await ambilJson("/sigati/riwayat.json?orderBy=" + encodeURIComponent('"$key"') + "&limitToLast=" + JUMLAH_RIWAYAT_AMBIL);
+      riwayatSudahAda = true;
+      riwayatTerakhirAmbil = Date.now();
+    }
+
     petakListGlobal = toPetakList(petakObj);
-    riwayatGlobal = toRiwayatList(riwayatObj);
+    riwayatGlobal = toRiwayatList(riwayatObjCache);
     dataTermuat = true;
 
     renderGrid();
@@ -839,3 +850,6 @@ sinkronWaktu();
 setInterval(sinkronWaktu, 10 * 60 * 1000);   // sinkron ulang jam tiap 10 menit
 loadDashboard();
 setInterval(loadDashboard, 3000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadDashboard();   // segarkan saat tab kembali aktif
+});
